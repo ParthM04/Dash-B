@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NovaAdmin Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+tailwind.config={theme:{extend:{screens:{xs:'425px'},colors:{brand:'#6366f1'}}}}
+</script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<div id="overlay" class="fixed inset-0 bg-slate-950/50 z-20 hidden md:hidden"></div>
+<div class="min-h-screen flex">
+  <aside id="sidebar" class="fixed left-0 top-0 z-30 w-64 h-screen bg-slate-950 text-white -translate-x-full md:translate-x-0 transition-transform overflow-y-auto">
+    <div class="h-full flex flex-col">
+      <div class="p-6 flex items-center gap-3 border-b border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-bold text-lg">N</div>
+        <div><h1 class="font-bold text-lg">NovaAdmin</h1><p class="text-xs text-slate-400">Management Suite</p></div>
+      </div>
+      <nav class="p-4 space-y-1 flex-1">
+        <a class="nav active flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-500/15 text-indigo-300" href="#">▦ <span>Dashboard</span></a>
+        <a class="nav flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900" href="#">♙ <span>Users</span></a>
+        <a class="nav flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900" href="#">▣ <span>Products</span></a>
+        <a class="nav flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900" href="#">◈ <span>Orders</span></a>
+        <a class="nav flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900" href="#">◒ <span>Analytics</span></a>
+        <a class="nav flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900" href="#">⚙ <span>Settings</span></a>
+      </nav>
+      <div class="p-4 border-t border-slate-800">
+        <div class="flex items-center gap-3 p-3"><div class="w-9 h-9 rounded-full bg-indigo-500 flex items-center justify-center font-semibold">PM</div><div><p class="text-sm font-medium">Parth Mali</p><p class="text-xs text-slate-500">Administrator</p></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-w-0 md:ml-64">
+    <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 md:px-8 sticky top-0 z-20">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="menu" class="w-9 h-9 flex items-center justify-center bg-slate-100 hover:bg-slate-200 rounded-xl text-lg md:hidden transition-colors">☰</button>
+        <div>
+          <p class="text-[10px] sm:text-xs text-slate-400 leading-none">Overview</p>
+          <h2 class="text-base sm:text-xl font-bold mt-0.5 text-slate-800">Dashboard</h2>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden sm:flex items-center bg-slate-100 rounded-xl px-3 py-2">
+          <span class="text-slate-400">⌕</span>
+          <input class="bg-transparent outline-none ml-2 w-40 text-sm" placeholder="Search...">
+        </div>
+        <button class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors">
+          🔔
+          <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+        </button>
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm sm:text-base">PM</div>
+      </div>
+    </header>
+
+    <section class="p-4 sm:p-6 md:p-8">
+      <div class="flex flex-col xs:flex-row xs:items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-slate-500 text-xs sm:text-sm">Saturday, August 22, 2026</p>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold mt-1 tracking-tight text-slate-900">Good morning, Parth 👋</h1>
+          <p class="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Here's what's happening with your business today.</p>
+        </div>
+        <button class="w-full xs:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl font-medium shadow-lg shadow-indigo-200/50 transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 text-sm sm:text-base">
+          <span>+ Add New</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex justify-between items-center">
+            <span class="text-xs sm:text-sm text-slate-500 font-medium">Total Revenue</span>
+            <span class="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-lg text-xs font-semibold">+12.5%</span>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold mt-2 sm:mt-3 text-slate-900">₹84,560</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-1">vs. ₹75,150 last month</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex justify-between items-center">
+            <span class="text-xs sm:text-sm text-slate-500 font-medium">Total Users</span>
+            <span class="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-lg text-xs font-semibold">+8.2%</span>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold mt-2 sm:mt-3 text-slate-900">2,450</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-1">184 new this month</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex justify-between items-center">
+            <span class="text-xs sm:text-sm text-slate-500 font-medium">Total Orders</span>
+            <span class="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-lg text-xs font-semibold">+14.8%</span>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold mt-2 sm:mt-3 text-slate-900">1,245</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-1">96 orders today</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex justify-between items-center">
+            <span class="text-xs sm:text-sm text-slate-500 font-medium">Conversion Rate</span>
+            <span class="bg-red-50 text-red-500 px-2 py-0.5 rounded-lg text-xs font-semibold">-2.1%</span>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold mt-2 sm:mt-3 text-slate-900">18.4%</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-1">vs. 20.5% last month</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-4 sm:gap-5 mt-5">
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Revenue Overview</h3>
+              <p class="text-xs text-slate-400">Monthly revenue performance</p>
+            </div>
+            <select class="border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none bg-white hover:border-slate-300 cursor-pointer w-full sm:w-auto">
+              <option>Last 6 months</option>
+              <option>This year</option>
+            </select>
+          </div>
+          <div class="h-64 sm:h-72"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Sales by Category</h3>
+          <p class="text-xs text-slate-400 mb-4">Current month</p>
+          <div class="h-48 sm:h-52"><canvas id="categoryChart"></canvas></div>
+          <div class="space-y-3 mt-4 text-xs sm:text-sm">
+            <div class="flex justify-between items-center text-slate-600">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#6366f1]"></span>Electronics</span>
+              <b class="text-slate-900">38%</b>
+            </div>
+            <div class="flex justify-between items-center text-slate-600">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#a5b4fc]"></span>Fashion</span>
+              <b class="text-slate-900">27%</b>
+            </div>
+            <div class="flex justify-between items-center text-slate-600">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#c7d2fe]"></span>Home & Living</span>
+              <b class="text-slate-900">21%</b>
+            </div>
+            <div class="flex justify-between items-center text-slate-600">
+              <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#e2e8f0]"></span>Other</span>
+              <b class="text-slate-900">14%</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl mt-5 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 flex items-center justify-between border-b border-slate-100">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Recent Orders</h3>
+            <p class="text-xs text-slate-400">Latest transactions</p>
+          </div>
+          <button class="text-indigo-600 hover:text-indigo-700 text-xs sm:text-sm font-semibold transition-colors">View all →</button>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin scrollbar-thumb-slate-200">
+          <table class="w-full text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-500">
+              <tr>
+                <th class="text-left p-3 sm:p-4 font-semibold whitespace-nowrap">Order ID</th>
+                <th class="text-left p-3 sm:p-4 font-semibold whitespace-nowrap">Customer</th>
+                <th class="text-left p-3 sm:p-4 font-semibold whitespace-nowrap">Product</th>
+                <th class="text-left p-3 sm:p-4 font-semibold whitespace-nowrap">Amount</th>
+                <th class="text-left p-3 sm:p-4 font-semibold whitespace-nowrap">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-3 sm:p-4 font-medium text-slate-900 whitespace-nowrap">#ORD-1024</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Rahul Sharma</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Wireless Headphones</td>
+                <td class="p-3 sm:p-4 font-semibold text-slate-950 whitespace-nowrap">₹2,499</td>
+                <td class="p-3 sm:p-4 whitespace-nowrap"><span class="bg-emerald-50 text-emerald-600 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Completed</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-3 sm:p-4 font-medium text-slate-900 whitespace-nowrap">#ORD-1023</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Priya Patel</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Smart Watch</td>
+                <td class="p-3 sm:p-4 font-semibold text-slate-950 whitespace-nowrap">₹3,899</td>
+                <td class="p-3 sm:p-4 whitespace-nowrap"><span class="bg-amber-50 text-amber-600 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Processing</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-3 sm:p-4 font-medium text-slate-900 whitespace-nowrap">#ORD-1022</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Amit Shah</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Running Shoes</td>
+                <td class="p-3 sm:p-4 font-semibold text-slate-950 whitespace-nowrap">₹1,999</td>
+                <td class="p-3 sm:p-4 whitespace-nowrap"><span class="bg-blue-50 text-blue-600 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Shipped</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/50 transition-colors">
+                <td class="p-3 sm:p-4 font-medium text-slate-900 whitespace-nowrap">#ORD-1021</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Neha Joshi</td>
+                <td class="p-3 sm:p-4 text-slate-600 whitespace-nowrap">Backpack</td>
+                <td class="p-3 sm:p-4 font-semibold text-slate-950 whitespace-nowrap">₹1,299</td>
+                <td class="p-3 sm:p-4 whitespace-nowrap"><span class="bg-red-50 text-red-500 px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Cancelled</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const ctx=document.getElementById('revenueChart');
+const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 300);
+gradient.addColorStop(0, 'rgba(99, 102, 241, 0.2)');
+gradient.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+new Chart(ctx,{
+  type:'line',
+  data:{
+    labels:['Mar','Apr','May','Jun','Jul','Aug'],
+    datasets:[{
+      label:'Revenue',
+      data:[42000,51000,48000,65000,72000,84560],
+      borderColor:'#6366f1',
+      borderWidth:3,
+      tension:.4,
+      fill:true,
+      backgroundColor:gradient,
+      pointBackgroundColor:'#6366f1',
+      pointHoverRadius:6
+    }]
+  },
+  options:{
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{
+        beginAtZero:true,
+        grid:{color:'rgba(241, 245, 249, 1)'},
+        ticks:{color:'#94a3b8',font:{size:10},callback:v=>'₹'+v/1000+'k'}
+      },
+      x:{
+        grid:{display:false},
+        ticks:{color:'#94a3b8',font:{size:10}}
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('categoryChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Electronics','Fashion','Home','Other'],
+    datasets:[{
+      data:[38,27,21,14],
+      backgroundColor:['#6366f1','#a5b4fc','#c7d2fe','#e2e8f0'],
+      borderWidth:4,
+      borderColor:'#ffffff',
+      hoverOffset:4
+    }]
+  },
+  options:{
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    cutout:'75%'
+  }
+});
+
+const sidebar=document.getElementById('sidebar');
+const overlay=document.getElementById('overlay');
+const menu=document.getElementById('menu');
+
+function openSidebar(){
+  sidebar.classList.remove('-translate-x-full');
+  overlay.classList.remove('hidden');
+}
+function closeSidebar(){
+  sidebar.classList.add('-translate-x-full');
+  overlay.classList.add('hidden');
+}
+menu.onclick=()=>sidebar.classList.contains('-translate-x-full') ? openSidebar() : closeSidebar();
+overlay.onclick=closeSidebar;
+
+document.querySelectorAll('.nav').forEach(x=>x.addEventListener('click',()=>{
+  if(window.innerWidth < 768) closeSidebar();
+}));
+window.addEventListener('resize',()=>{
+  if(window.innerWidth >= 768) overlay.classList.add('hidden');
+});
+document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>{document.querySelectorAll('.nav').forEach(n=>n.classList.remove('bg-indigo-500/15','text-indigo-300'));x.classList.add('bg-indigo-500/15','text-indigo-300')});
+</script>
+</body>
+</html>
